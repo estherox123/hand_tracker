@@ -98,7 +98,10 @@ cv2.destroyAllWindows()
 if data_log:
     df = pd.DataFrame(data_log)
     output_name = f"result_{int(time.time())}.csv"
-    df.to_csv(output_name, index=False)
-    print(f"🎉 성공! 데이터 저장됨: {output_name}")
+    csv_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "csv")
+    os.makedirs(csv_dir, exist_ok=True)
+    output_path = os.path.join(csv_dir, output_name)
+    df.to_csv(output_path, index=False)
+    print(f"🎉 성공! 데이터 저장됨: {output_path}")
 else:
     print("⚠️ 손이 감지되지 않았거나 데이터가 없습니다.")
